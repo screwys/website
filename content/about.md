@@ -18,4 +18,4 @@ My OpenPGP key is published through Web Key Directory, so most mail clients shou
 gpg --locate-keys me@screwy.dev
 ```
 
-It is also available [here](/screwy.txt).
+It is also available [here](/screwy.txt). Fingerprint: `05DC 1C81 0BD2 BC8D 1BBD 1397 AAAC 9B80 2753 EA1A`
