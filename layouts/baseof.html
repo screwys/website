@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body id="top">
+{{ partial "topbar.html" . }}
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+{{ block "after" . }}{{ end }}
+</body>
+</html>

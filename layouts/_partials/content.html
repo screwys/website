@@ -1,0 +1,19 @@
+{{- /* Markdown footnotes become pop-up notes beside their number. This is all or nothing:
+       if any note is more than running text, or a reference does not have the expected
+       markup, the page keeps the ordinary footnote list at its end. */ -}}
+{{- $plain := string .Content }}
+{{- $popped := $plain }}
+{{- range findRESubmatch `(?s)<li id="fn:(\d+)">\s*(.*?)\s*</li>` $plain }}
+  {{- $n := index . 1 }}
+  {{- $body := index . 2 | replaceRE `(?s)(&#160;)?<a href="#fnref\d*:\d+" class="footnote-backref".*?</a>` "" | replaceRE `</p>\s*<p>` "<br><br>" | replaceRE `</?p>` "" }}
+  {{- if not (findRE `<(ul|ol|pre|div|table|blockquote|figure|h\d)\b` $body) }}
+    {{- $ref := printf `<sup id="fnref:%s"><a href="#fn:%s" class="footnote-ref" role="doc-noteref">%s</a></sup>` $n $n $n }}
+    {{- $note := printf `<button class="fn" popovertarget="fn-%s" style="anchor-name:--fn-%s" aria-label="Note %s">%s</button><span class="bubble" id="fn-%s" popover style="position-anchor:--fn-%s">%s</span>` $n $n $n $n $n $n $body }}
+    {{- $popped = replace $popped $ref $note }}
+  {{- end }}
+{{- end }}
+{{- if strings.Contains $popped `class="footnote-ref"` }}
+  {{- $plain | safeHTML }}
+{{- else }}
+  {{- replaceRE `(?s)<div class="footnotes" role="doc-endnotes">.*?</ol>\s*</div>` "" $popped | safeHTML }}
+{{- end }}

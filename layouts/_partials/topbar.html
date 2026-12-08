@@ -1,0 +1,11 @@
+<header class="top">
+  <div class="in">
+    <nav aria-label="Site">
+      {{- $page := . }}
+      {{- range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+    {{ partialCached "now-playing.html" site }}
+  </div>
+</header>

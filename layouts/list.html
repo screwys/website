@@ -1,0 +1,12 @@
+{{ define "main" }}
+<h1>{{ partial "page-title.html" . }}</h1>
+{{ if eq .Kind "taxonomy" }}
+<ul class="terms">
+  {{- range .Data.Terms.Alphabetical }}
+  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><span>{{ .Count }}</span></li>
+  {{- end }}
+</ul>
+{{ else }}
+{{ partial "post-index.html" .RegularPagesRecursive }}
+{{ end }}
+{{ end }}

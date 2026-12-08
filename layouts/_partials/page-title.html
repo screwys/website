@@ -1,0 +1,3 @@
+{{- if eq .Kind "404" }}Not found
+{{- else if in (slice "section" "taxonomy") .Kind }}{{ .Title | title }}
+{{- else }}{{ .Title }}{{ end -}}

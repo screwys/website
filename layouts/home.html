@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{- $pager := .Paginate (where site.RegularPages "Type" "posts") }}
+{{ partial "note-list.html" $pager.Pages }}
+{{- if gt $pager.TotalPages 1 }}
+<nav class="end pager" aria-label="Pages">
+  {{- with $pager.Prev }}<a href="{{ .URL }}" rel="prev">← Newer</a>{{ end }}
+  <span>{{ $pager.PageNumber }} / {{ $pager.TotalPages }}</span>
+  {{- with $pager.Next }}<a href="{{ .URL }}" rel="next">Older →</a>{{ end }}
+</nav>
+{{- end }}
+{{ end }}

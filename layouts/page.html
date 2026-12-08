@@ -1,0 +1,27 @@
+{{ define "main" }}
+<article>
+  <h1 style="view-transition-name: {{ partial "vt-name.html" . }}">{{ .Title }}</h1>
+  {{- if eq .Type "posts" }}
+  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> · {{ .ReadingTime }} min
+    {{- with .GetTerms "tags" }} · {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}</p>
+  {{- end }}
+  {{- if gt (len (findRE `<li>` .TableOfContents)) 1 }}
+  <div class="outline">{{ .TableOfContents }}</div>
+  {{- end }}
+  {{ partial "content.html" . }}
+  <div class="end">
+    {{- with and (eq .Type "posts") .PrevInSection }}
+    <a href="{{ .RelPermalink }}">← {{ .LinkTitle }}</a>
+    {{- end }}
+    <span class="acts">
+      {{- if eq .Type "posts" }}
+      <a href="{{ printf "mailto:%s?subject=%s" site.Params.email (replace (urlquery (printf "Re: %s" .Title)) "+" "%20") | safeURL }}">Reply by email</a>
+      {{- end }}
+      {{- with .File }}
+      <a href="{{ site.Params.repo }}/edit/{{ site.Params.branch }}/content/{{ .Path }}">Edit this page</a>
+      {{- end }}
+    </span>
+  </div>
+</article>
+{{ end }}
+{{ define "after" }}<a class="ring" href="#top" aria-label="Back to top">↑</a>{{ end }}

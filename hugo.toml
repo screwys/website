@@ -1,16 +1,37 @@
 baseURL = 'https://screwy.dev/'
 locale = 'en-us'
-title = "blog"
+title = 'screwy.dev'
+capitalizeListTitles = false
 
-[module]
-  [[module.imports]]
-    path = "github.com/hugo-sid/hugo-blog-awesome/v2"
+[params]
+  repo = 'https://github.com/screwys/website'
+  branch = 'master'
+  listenbrainz = 'screwy'
+  email = 'me@screwy.dev'
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  tag = 'tags'
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+  [markup.goldmark.extensions.extras.mark]
+    enable = true
 
 [caches]
     [caches.images]
     dir = ':cacheDir/images'
+    [caches.getresource]
+    maxAge = '10m'
 
 [menus]
+  [[menus.main]]
+    name = 'Posts'
+    pageRef = '/'
+    weight = 5
   [[menus.main]]
     name = 'About'
     pageRef = '/about'
@@ -19,3 +40,20 @@ title = "blog"
     name = 'Media'
     url = 'https://media.screwy.dev/'
     weight = 20
+
+  [[menus.footer]]
+    name = 'Archive'
+    pageRef = '/posts'
+    weight = 5
+  [[menus.footer]]
+    name = 'RSS'
+    url = '/index.xml'
+    weight = 10
+  [[menus.footer]]
+    name = 'Source'
+    url = 'https://github.com/screwys/website'
+    weight = 20
+  [[menus.footer]]
+    name = 'PGP'
+    url = '/screwy.txt'
+    weight = 30

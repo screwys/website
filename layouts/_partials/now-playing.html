@@ -1,0 +1,22 @@
+{{- /* Last listen, fetched from ListenBrainz when the site is built. The script swaps in the live track. */ -}}
+{{- with site.Params.listenbrainz }}
+{{- $user := . }}
+{{- $track := "" }}
+{{- $artist := "" }}
+{{- with try (resources.GetRemote (printf "https://api.listenbrainz.org/1/user/%s/listens?count=1" $user)) }}
+  {{- with .Err }}
+    {{- warnf "ListenBrainz: %s" . }}
+  {{- else with .Value }}
+    {{- with (transform.Unmarshal .).payload.listens }}
+      {{- with (index . 0).track_metadata }}
+        {{- $track = .track_name }}
+        {{- $artist = .artist_name }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+<a class="np" href="https://listenbrainz.org/user/{{ $user }}/" data-user="{{ $user }}"{{ if not $track }} hidden{{ end }}><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr">Last played:</span><span class="trk">{{ $track }}</span> <span class="by">{{ $artist }}</span></a>
+{{- with resources.Get "js/now-playing.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}

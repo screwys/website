@@ -1,0 +1,2 @@
+{{- /* First lines of a page as plain text, without footnote numbers. */ -}}
+{{- .Summary | replaceRE `(?s)<sup id="fnref.*?</sup>` "" | plainify | htmlUnescape | truncate 180 | strings.TrimSpace -}}
