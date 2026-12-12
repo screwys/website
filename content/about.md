@@ -8,7 +8,7 @@ draft: false
 
 ## Contact
 
-Matrix: [@screwy.screwy.dev](https://matrix.to/#/@screwy:screwy.dev)          
+Matrix: [@screwy:screwy.dev](https://matrix.to/#/@screwy:screwy.dev)          
 
 Email: [me@screwy.dev](mailto:me@screwy.dev)
 
